@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- namespace等于mapper接口类的全限定名,这样实现对应 -->
+<mapper namespace="org.example.mapper.EmployeeMapper">
+
+<!--    test属性 内部做比较运算，最终将标签内的语句进行拼接-->
+<!--    where标签的作用，where内部有任何一个if满足，自动添加where关键字，不满足去掉-->
+<!--                       自动去掉多余的and和or关键字-->
+
+
+    <sql id="selectSql">
+        select * from t_emp
+    </sql>
+    <select id="query" resultType="employee">
+
+       <include refid="selectSql"/>
+        <where>
+            <if test="name != null">
+                and emp_name = #{name}
+            </if>
+            <if test="salary != null and salary &gt;90">
+                and emp_salary = #{salary}
+            </if>
+        </where>
+
+    </select>
+
+<!--    set:自动去掉多余的逗号 自动添加set关键字-->
+    <update id="update">
+        update t_emp
+        <set>
+            <if test="name != null">
+                emp_name = #{name},
+            </if>
+            <if test="salary != null">
+                emp_salary = #{salary},
+            </if>
+        </set>
+        where emp_id = #{id}
+    </update>
+
+    <select id="queryTrim" resultType="employee">
+        select * from t_emp
+<!--        中间有一个满足条件就会添加where 去掉多余的and和or-->
+        <trim prefix="where" prefixOverrides="and|or">
+            <if test="name != null">
+                and emp_name = #{name}
+            </if>
+            <if test="salary != null">
+                and emp_salary = #{salary}
+            </if>
+        </trim>
+    </select>
+
+    <select id="queryTrim" resultType="employee">
+        select * from t_emp
+        where
+        <choose>
+            <when test="name != null">
+                and emp_name = #{name}
+            </when>
+            <when test="salary != null">
+                and emp_salary = #{salary}
+            </when>
+        </choose>
+    </select>
+
+
+    <select id="queryBatch" resultType="employee">
+        select * from t_emp
+        where emp_id in
+<!--        collection遍历的数据  open遍历前要追加的字符串  close遍历后要追加的符号 每次遍历之间的分隔符  item每次遍历项-->
+        <foreach item="id" collection="ids" open="(" close=")" separator=",">
+            #{id}
+        </foreach>
+    </select>
+
+
+</mapper>

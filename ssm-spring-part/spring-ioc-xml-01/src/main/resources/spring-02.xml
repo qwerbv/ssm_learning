@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+<!--    spring ioc容器是一个高级容器，内部存在缓存动作，先创建所有对象，再进行属性注入，因此Bean的声明顺序不影响-->
+
+<!--    引用和被引用的组件 必须全在ioc容器
+        1、单个构造参数注入
+            步骤1  将他门都放在ioc容器-->
+    <bean id = "userDao" class="ioc_02.UserDao"/>
+
+<!--    <bean id = "userService" class="ioc_02.UserService">-->
+<!--&lt;!&ndash;        构造参数传值di的配置-->
+<!--                <constructor-arg 构造参数传值的di配置-->
+<!--                    Value = 直接属性值  String name = “”， int age = 28-->
+<!--                    ref = 引用其他bean  beanId值&ndash;&gt;-->
+<!--        <constructor-arg name="userDao" ref="userDao"/>-->
+<!--    </bean>-->
+
+<!--   2. 多个构造参数注入-->
+    <bean id = "userService1" class="ioc_02.UserService">
+<!--        方案一：构造参数顺序填写，直接赋值-->
+            <constructor-arg value="18"/>
+            <constructor-arg value="zhangsan"/>
+            <constructor-arg ref="userDao"/>
+    </bean>
+
+    <bean id = "userService2" class="ioc_02.UserService">
+<!--        方案二：构造参数顺序填写，通过name属性指定，不用考虑顺序-->
+            <constructor-arg name="age" value="18"/>
+            <constructor-arg name="name" value="zhangsan"/>
+            <constructor-arg name="userDao" ref="userDao"/>
+    </bean>
+
+
+<!--    3.触发setter方法进行注入-->
+    <bean id="movieFinder" class="ioc_02.MovieFinder"/>
+
+    <bean id="simpleMovieLister" class="ioc_02.SimpleMovieLister">
+<!--        name -> 属性名 setter方法的 去set和首字母小写的值 调用set的方法名
+                    setMovieFinder -> movieFinder-->
+        <property name="movieFinder" ref="movieFinder"/>
+        <property name="movieName" value="Spring in Action"/>
+    </bean>
+</beans>

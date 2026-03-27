@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+
+<!--    id -> getObject方法返回的对象标识-->
+<!--    class -> factoryBean标准化工厂类-->
+    <bean id="javaBean" class="ioc_05.JavaBeanFactoryBean">
+<!--    此位置属性是给工厂类配的，所以无法给工厂产生的对应类的实例配置属性-->
+<!--    可以通过改写工厂类的Object方法间接给对应类初始化-->
+        <property name="value" value="zhangsan"/>
+    </bean>
+</beans>

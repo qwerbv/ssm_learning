@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- namespace等于mapper接口类的全限定名,这样实现对应 -->
+<mapper namespace="org.example.mapper.EmployeeMapper">
+
+
+<!--    DML-->
+    <delete id="deleteById" >
+        delete from t_emp where emp_id = #{empId}
+    </delete>
+
+
+
+<!--    场景一：返回单个简单指定类型 resultType写法  resultType = 返回值类型的全限定符或别名简写-->
+<!--           常用的java类型都提供了别名，如果没有可以自己定义别名-->
+<!--           常用别名：基本数据类型前加下划线-->
+<!--                    包装数据类型直接小写-->
+<!--                    集合容器类型小写-->
+
+<!--    数据库中的命名是下划线式的，而Java中是驼峰式命名，因此需要起别名将其对应上-->
+    <select id="queryNameById" resultType="java.lang.String">
+        select emp_name from t_emp where emp_id = #{empId}
+    </select>
+
+<!--    场景二：返回单个实体类型 -->
+    <select id="queryById" resultType="employee">
+        select emp_id empId, emp_name empName, emp_salary empSalary from t_emp where emp_id = #{empId}
+    </select>
+
+<!--    场景三 ：返回map-->
+    <!-- Map<String,Object> selectEmpNameAndMaxSalary(); -->
+    <!-- 返回工资最高的员工的姓名和他的工资 -->
+    <select id="selectEmpNameAndMaxSalary" resultType="map">
+        SELECT
+        emp_name 员工姓名,
+        emp_salary 员工工资,
+        (SELECT AVG(emp_salary) FROM t_emp) 部门平均工资
+        FROM t_emp WHERE emp_salary=(
+        SELECT MAX(emp_salary) FROM t_emp
+        )
+    </select>
+
+<!--    场景四：返回是集合类型
+        如果返回值是集合，那么resultType不能指定集合，而要指定集合的泛型-->
+
+    <select id="queryNameBySalary" resultType="java.lang.String">
+        select emp_name from t_emp where emp_salary > #{salary}
+    </select>
+
+    <select id="queryAll" resultType="employee">
+        select emp_id empId, emp_name empName, emp_salary empSalary from t_emp
+    </select>
+
+<!--    场景5：主键回显 获取插入数据的主键-->
+<!--        1、自增长主键回显 MySQL auto_increment
+
+            useGeneratedKeys="true"想要数据库自动增长的主键
+            keyColumn="emp_id"指定数据库返回的主键字段名
+            -->
+    <insert id="insert" useGeneratedKeys="true" keyColumn="emp_id" keyProperty="empId">
+        insert into t_emp(emp_name, emp_salary) values(#{empName}, #{empSalary})
+    </insert>
+
+
+<!--    当列名和属性不一致时可以使用别名，也可以在设置中开启驼峰式自动映射
+            但是resultType的驼峰式自动映射设置只能映射一层结构，无法映射深层
+
+            在此情况下可以采用resultMap标签进行自定义映射
+                id标识 type返回值类型：权限定符和别名 | 集合只写泛型
+                    <id 主键映射关系
+                    <result 普通列的映射关系-->
+
+    <resultMap id="empResultMap" type="employee">
+        <id property="empId" column="emp_id"/>
+        <result property="empName" column="emp_name"/>
+    </resultMap>
+
+</mapper>

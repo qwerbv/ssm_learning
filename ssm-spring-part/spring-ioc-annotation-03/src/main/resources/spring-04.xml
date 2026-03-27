@@ -1,0 +1,13 @@
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd http://www.springframework.org/schema/context https://www.springframework.org/schema/context/spring-context.xsd">
+
+    <context:component-scan base-package="org.example.ioc_04"/>
+
+    <context:property-placeholder location="classpath:jdbc.properties"/>
+
+<!--    原写法：从配置文件中读取属性值通过xml写入
+        现可以直接通过注解方式写入，不过仍需在xml文件中声明配置文件
+        <property name="driver" value="${jdbc.driver}"/>-->
+</beans>

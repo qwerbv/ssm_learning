@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- namespace等于mapper接口类的全限定名,这样实现对应 -->
+<mapper namespace="org.example.mapper.CustomerMapper">
+
+<!--    默认情况下，resultMap会自动映射一层的result标签[列名和属性名相同，或开启驼峰式映射]-->
+<!--    如果嵌套对象或集合属性，则不会自动映射
+            可以再配置文件中将autoMappingBehavior的Value设置为FULL，自动多层映射 -->
+
+
+
+    <resultMap id="customerMap" type="customer">
+        <id property="customerId" column="customer_id"/>
+        <result property="customerName" column="customer_name"/>
+<!--        <association property=""  给对象属性赋值-->
+<!--        <collection property=""   给集合属性赋值-->
+        <collection property="orderList" ofType="order">
+            <id property="orderId" column="order_id"/>
+            <result property="orderName" column="order_name"/>
+            <result property="customerId" column="customer_id"/>
+<!--            customer对象不需要赋值，现在客户不是需要查询的主体，否则循环回去了-->
+        </collection>
+
+    </resultMap>
+
+
+    <select id="queryList" resultMap="customerMap">
+        select * from t_order tor JOIN t_customer tur
+        ON tur.customer_id = tor.customer_id
+    </select>
+
+</mapper>

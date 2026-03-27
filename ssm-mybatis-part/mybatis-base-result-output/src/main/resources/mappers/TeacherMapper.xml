@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- namespace等于mapper接口类的全限定名,这样实现对应 -->
+<mapper namespace="org.example.mapper.TeacherMapper">
+
+<!--    非自增的主键交给mybatis帮助维护-->
+
+    <insert id="insertTeacher">
+<!--    插入之前，现制定一段sql语句，生成一个主键值
+            order="AFTER" sql语句是在插入之前还是之后执行
+            resultType="string" 返回值类型
+            keyProperty="tId" 查询结果给哪个属性赋值-->
+        <selectKey order="AFTER" resultType="string" keyProperty="tId">
+            SELECT REPALCE(UUID(),'-','')
+        </selectKey>
+        insert into teacher(t_id,t_name) values(#{tId},#{tName})
+    </insert>
+</mapper>

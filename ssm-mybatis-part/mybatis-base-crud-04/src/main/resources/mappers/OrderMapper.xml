@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- namespace等于mapper接口类的全限定名,这样实现对应 -->
+<mapper namespace="org.example.mapper.OrderMapper">
+
+    <resultMap id="orderMap" type="order">
+<!--        第一层属性order对象的属性-->
+        <id property="orderId" column="order_id"/>
+        <result property="orderName" column="order_name"/>
+        <result property="customerId" column="customer_id"/>
+<!--        对象属性赋值-->
+<!--        property:对象属性名 javaType：对象类型-->
+        <association property="customer" javaType="customer">
+<!--            第二层属性customer对象的属性-->
+            <id property="customerId" column="customer_id"/>
+            <result property="customerName" column="customer_name"/>
+        </association>
+    </resultMap>
+<!--    这里返回值不是单层映射，使用resultType不够用，需要使用resultMap-->
+    <select id="queryOrderById" resultMap="orderMap">
+        select * from t_order tor JOIN t_customer tur
+        ON tor.customer_id = tur.customer_id
+        where tor.order_id=#{id}
+    </select>
+
+
+</mapper>

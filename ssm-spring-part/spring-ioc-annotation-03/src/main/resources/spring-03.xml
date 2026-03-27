@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd http://www.springframework.org/schema/context https://www.springframework.org/schema/context/spring-context.xsd">
+
+    <context:component-scan base-package="org.example.ioc_03"/>
+
+    <!--    1、ioc 容器创建对象-->
+    <!--    2、di的配置 xml方式要求必须有set方法-->
+
+    <!--    <bean id="userService" class="org.example.ioc_03.UserServiceImpl"/>-->
+    <!--    <bean id="userController" class="org.example.ioc_03.UserController">-->
+    <!--        <property name="userService" ref="userService"/>-->
+    <!--    </bean>-->
+
+
+
+
+</beans>
+
